@@ -1,3 +1,7 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+
 const experiencias = [
   {
     empresa: "act digital",
@@ -60,6 +64,64 @@ const competencias = [
   ["Automação", "Python, Automation Anywhere, IBM RPA e UiPath"],
 ];
 export default function Home() {
+  const [visibleSections, setVisibleSections] = useState(0);
+  const [pendingTarget, setPendingTarget] = useState(null);
+  const sentinelRef = useRef(null);
+
+  useEffect(() => {
+    const sectionForHash = { sobre: 1, experiencia: 2, competencias: 3, formacao: 4, contato: 5 };
+    const navigateToHash = (hash) => {
+      const target = decodeURIComponent(hash.slice(1));
+      const section = sectionForHash[target];
+      if (!section) return false;
+      setVisibleSections((current) => Math.max(current, section));
+      setPendingTarget(target);
+      return true;
+    };
+    const onClick = (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const hash = link.getAttribute('href');
+      if (navigateToHash(hash)) {
+        event.preventDefault();
+        window.history.pushState(null, '', hash);
+      }
+    };
+    const onHashChange = () => navigateToHash(window.location.hash);
+    onHashChange();
+    document.addEventListener('click', onClick);
+    window.addEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', onHashChange);
+    return () => {
+      document.removeEventListener('click', onClick);
+      window.removeEventListener('hashchange', onHashChange);
+      window.removeEventListener('popstate', onHashChange);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!pendingTarget) return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(pendingTarget)?.scrollIntoView();
+      setPendingTarget(null);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pendingTarget, visibleSections]);
+
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel || visibleSections >= 5) return;
+    if (!('IntersectionObserver' in window)) {
+      setVisibleSections(5);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setVisibleSections((current) => Math.min(current + 1, 5));
+    }, { rootMargin: '0px 0px 120px 0px' });
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [visibleSections]);
+
   return (
     <>
       <a className="skip-link" href="#conteudo">
@@ -108,13 +170,9 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div
-            className="portrait-wrap"
-            aria-label="Espaço reservado para foto de Ronaldo Amorim"
-          >
+          <div className="portrait-wrap">
             <div className="portrait">
-              <span>RA</span>
-              <small>FOTO EM BREVE</small>
+              <img src="/ronaldo-amorim.jpg" alt="Ronaldo Amorim no Rio de Janeiro" width="400" height="400" fetchPriority="high" />
             </div>
             <div className="portrait-caption">
               <span /> Construindo soluções com propósito
@@ -124,7 +182,7 @@ export default function Home() {
             <span /> ROLE PARA EXPLORAR
           </div>
         </section>
-        <section
+        {visibleSections >= 1 && <section
           className="section about"
           id="sobre"
           aria-labelledby="sobre-titulo"
@@ -159,8 +217,8 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </section>
-        <section
+        </section>}
+        {visibleSections >= 2 && <section
           className="section container"
           id="experiencia"
           aria-labelledby="experiencia-titulo"
@@ -205,8 +263,8 @@ export default function Home() {
               </article>
             ))}
           </div>
-        </section>
-        <section
+        </section>}
+        {visibleSections >= 3 && <section
           className="section skills-section"
           id="competencias"
           aria-labelledby="competencias-titulo"
@@ -233,8 +291,8 @@ export default function Home() {
               ))}
             </div>
           </div>
-        </section>
-        <section
+        </section>}
+        {visibleSections >= 4 && <section
           className="section container education reveal"
           id="formacao"
           aria-labelledby="formacao-titulo"
@@ -259,8 +317,8 @@ export default function Home() {
               </p>
             </div>
           </div>
-        </section>
-        <section
+        </section>}
+        {visibleSections >= 5 && <section
           className="contact"
           id="contato"
           aria-labelledby="contato-titulo"
@@ -300,15 +358,16 @@ export default function Home() {
               <span>Rio de Janeiro, RJ · Brasil</span>
             </div>
           </div>
-        </section>
+        </section>}
+        {visibleSections < 5 && <div ref={sentinelRef} className="scroll-sentinel" aria-hidden="true" />}
       </main>
-      <footer>
+      {visibleSections >= 5 && <footer>
         <div className="container footer-inner">
           <span>© Ronaldo Amorim</span>
           <span>Desenvolvido com cuidado e café.</span>
           <a href="#inicio">Voltar ao início ↑</a>
         </div>
-      </footer>
+      </footer>}
     </>
   );
 }
