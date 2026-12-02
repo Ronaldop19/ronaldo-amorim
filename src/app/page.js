@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 const experiencias = [
   {
@@ -119,6 +119,27 @@ export default function Home() {
       if (entry.isIntersecting) setVisibleSections((current) => Math.min(current + 1, 5));
     }, { rootMargin: '0px 0px 120px 0px' });
     observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [visibleSections]);
+
+  useLayoutEffect(() => {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const elements = document.querySelectorAll('.reveal:not([data-reveal="shown"])');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.dataset.reveal = 'shown';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+
+    elements.forEach((element) => {
+      element.dataset.reveal = 'waiting';
+      observer.observe(element);
+    });
+
     return () => observer.disconnect();
   }, [visibleSections]);
 
