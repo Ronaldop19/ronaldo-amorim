@@ -515,6 +515,7 @@ footer {
   }
   .portrait {
     width: 200px;
+    margin-inline: auto;
   }
   .portrait-caption {
     margin-top: 31px;
