@@ -321,6 +321,51 @@ h2 {
   color: #52645f;
   margin-bottom: 15px;
 }
+.client-list {
+  margin-top: 28px;
+  border-left: 1px solid #d8e6e0;
+  padding-left: 24px;
+}
+.client + .client {
+  border-top: 1px solid var(--line);
+  margin-top: 30px;
+  padding-top: 30px;
+}
+.client-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+.client-label {
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin-bottom: 2px;
+}
+.client h4 {
+  font-family: Manrope, Arial, sans-serif;
+  font-size: 1.08rem;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+  margin: 0;
+}
+.client-period {
+  color: #54736b;
+  background: #f0f6f3;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 9px;
+}
+.client-intro {
+  color: #52645f;
+  font-size: 0.92rem;
+  margin-bottom: 12px;
+}
 .detail-list {
   padding-left: 18px;
   color: var(--muted);
@@ -544,6 +589,9 @@ footer {
     grid-template-columns: 1fr;
     gap: 20px;
     padding: 30px 0 38px;
+  }
+  .client-list {
+    padding-left: 16px;
   }
   .skills-grid {
     grid-template-columns: repeat(2, 1fr);

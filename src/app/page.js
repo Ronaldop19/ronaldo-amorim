@@ -5,17 +5,53 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 const experiencias = [
   {
     empresa: "act digital",
-    cargo: "Desenvolvedor Full Stack",
+    cargo: "Software Engineer",
     periodo: "Fev 2026 — atual",
-    contexto: "Cliente: Ambev",
+    contexto: "Rio de Janeiro, RJ",
     texto:
-      "Desenvolvimento e evolução de plataformas corporativas, conectando interfaces, APIs e regras de negócio.",
-    detalhes: [
-      "Construção de funcionalidades com React, Next.js e TypeScript, integradas a APIs REST com NestJS, TypeORM e SQL Server.",
-      "Rotinas agendadas e sincronização de dados com Redis, idempotência e controle de concorrência.",
-      "Documentação com Swagger, testes com Jest e atuação em ambiente com Azure, Kubernetes e Datadog.",
+      "Atuação como engenheiro de software na act digital, desenvolvendo e evoluindo plataformas corporativas para clientes de diferentes setores.",
+    clientes: [
+      {
+        nome: "Ambev",
+        periodo: "Atuação atual",
+        texto:
+          "Desenvolvimento de plataformas corporativas voltadas a processos internos de negócio.",
+        detalhes: [
+          "Construção de interfaces com React e Next.js e de APIs REST com NestJS, TypeORM e SQL Server.",
+          "Evolução de regras de negócio, integrações, processamento assíncrono e automações, incluindo rotinas de sincronização com Redis.",
+          "Aplicação de testes automatizados, documentação de APIs, autenticação e controle de acesso em ambiente com Azure, Kubernetes e Datadog.",
+        ],
+        tags: [
+          "React",
+          "Next.js",
+          "NestJS",
+          "TypeScript",
+          "SQL Server",
+          "Redis",
+          "Azure Cloud",
+        ],
+      },
+      {
+        nome: "B3",
+        texto:
+          "Manutenção e evolução de plataformas corporativas para o setor de seguros.",
+        detalhes: [
+          "Desenvolvimento de interfaces com AngularJS e APIs REST com Java e Spring Boot em arquitetura de microsserviços.",
+          "Evolução de regras de negócio e integrações entre sistemas distribuídos, com processamento assíncrono usando Apache Kafka e Kafka Streams.",
+          "Uso de testes automatizados e práticas de integração contínua, com atenção à segurança, observabilidade e resiliência.",
+        ],
+        tags: [
+          "Java",
+          "Spring Boot",
+          "AngularJS",
+          "Kafka",
+          "Docker",
+          "Kubernetes",
+          "MongoDB",
+          "GitHub",
+        ],
+      },
     ],
-    tags: ["React", "Next.js", "NestJS", "TypeScript", "SQL Server"],
   },
   {
     empresa: "Nova IT",
@@ -29,7 +65,15 @@ const experiencias = [
       "Desenvolvimento de APIs e integrações com Java, Quarkus, REST, SOAP e MuleSoft, incluindo sistemas legados.",
       "Criação e evolução de automações com Python, Automation Anywhere, IBM RPA e UiPath.",
     ],
-    tags: ["Java", "Quarkus", "Python", "MuleSoft", "RPA"],
+    tags: [
+      "Java",
+      "Quarkus",
+      "Python",
+      "MuleSoft",
+      "Automation Anywhere",
+      "UiPath",
+      "IBM RPA",
+    ],
   },
   {
     empresa: "Nova IT",
@@ -43,7 +87,7 @@ const experiencias = [
       "Uso de Kafka para comunicação assíncrona, com DLQ e notificações para tratamento de falhas.",
       "Aplicação do Saga Pattern e participação em projetos desktop e práticas de DevOps.",
     ],
-    tags: ["Java", "Quarkus", "Kafka", "Python", "Integrações"],
+    tags: ["Java", "Quarkus", "Kafka", "Python", "Integrações", "RPA"],
   },
 ];
 const competencias = [
@@ -204,10 +248,10 @@ export default function Home() {
               <span>Amorim.</span>
             </h1>
             <p className="hero-description">
-              Tecnologia para conectar ideias, sistemas e pessoas.
+              Transformando desafios de negócio em soluções de software.
             </p>
             <p className="hero-subtitle">
-              Full Stack <span>·</span> Rio de Janeiro, Brasil
+              Software Engineer <span>·</span> Rio de Janeiro, Brasil
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#experiencia">
@@ -256,19 +300,27 @@ export default function Home() {
                   linha de código.
                 </p>
                 <p>
-                  Sou desenvolvedor de software com experiência em plataformas
-                  corporativas, backend e desenvolvimento full stack. Trabalho
-                  com a construção de APIs, integrações e automações que
-                  aproximam necessidades de negócio de soluções técnicas.
+                  Sou engenheiro de software e, desde o início da minha carreira
+                  em consultoria, aprendi que desenvolver software vai além de
+                  implementar funcionalidades: envolve compreender problemas,
+                  avaliar alternativas e tomar decisões técnicas alinhadas às
+                  necessidades do negócio.
                 </p>
                 <p>
-                  Minha trajetória passa pelo levantamento de requisitos com
-                  clientes, pela modelagem de regras de negócio e pelo
-                  desenvolvimento de sistemas integrados, sempre com atenção à
-                  qualidade e à manutenção.
+                  Minha experiência abrange a concepção, o desenvolvimento e a
+                  evolução de plataformas corporativas, arquiteturas
+                  distribuídas, integrações entre sistemas e automações de
+                  processos. Atuo em diferentes etapas do ciclo de vida do
+                  software, considerando desde decisões arquiteturais até
+                  aspectos de segurança, observabilidade e entrega contínua.
+                </p>
+                <p>
+                  Busco equilibrar qualidade técnica, escalabilidade e
+                  simplicidade, construindo soluções confiáveis, de fácil
+                  manutenção e capazes de acompanhar a evolução do negócio.
                 </p>
                 <div className="about-signature">
-                  Ronaldo Amorim <span>Desenvolvedor de Software</span>
+                  Ronaldo Amorim <span>Software Engineer</span>
                 </div>
               </div>
             </div>
@@ -306,16 +358,54 @@ export default function Home() {
                     <p className="company">{item.empresa}</p>
                     <h3>{item.cargo}</h3>
                     <p className="experience-intro">{item.texto}</p>
-                    <ul className="detail-list">
-                      {item.detalhes.map((detalhe) => (
-                        <li key={detalhe}>{detalhe}</li>
-                      ))}
-                    </ul>
-                    <div className="tags">
-                      {item.tags.map((tag) => (
-                        <span key={tag}>{tag}</span>
-                      ))}
-                    </div>
+                    {item.detalhes && (
+                      <ul className="detail-list">
+                        {item.detalhes.map((detalhe) => (
+                          <li key={detalhe}>{detalhe}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {item.tags && (
+                      <div className="tags">
+                        {item.tags.map((tag) => (
+                          <span key={tag}>{tag}</span>
+                        ))}
+                      </div>
+                    )}
+                    {item.clientes && (
+                      <div className="client-list">
+                        {item.clientes.map((cliente) => (
+                          <section
+                            className="client"
+                            key={cliente.nome}
+                            aria-label={`Cliente ${cliente.nome}`}
+                          >
+                            <div className="client-heading">
+                              <div>
+                                <p className="client-label">CLIENTE</p>
+                                <h4>{cliente.nome}</h4>
+                              </div>
+                              {cliente.periodo && (
+                                <span className="client-period">
+                                  {cliente.periodo}
+                                </span>
+                              )}
+                            </div>
+                            <p className="client-intro">{cliente.texto}</p>
+                            <ul className="detail-list">
+                              {cliente.detalhes.map((detalhe) => (
+                                <li key={detalhe}>{detalhe}</li>
+                              ))}
+                            </ul>
+                            <div className="tags">
+                              {cliente.tags.map((tag) => (
+                                <span key={tag}>{tag}</span>
+                              ))}
+                            </div>
+                          </section>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </article>
               ))}
