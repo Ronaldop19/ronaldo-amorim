@@ -110,7 +110,15 @@ const competencias = [
 export default function Home() {
   const [visibleSections, setVisibleSections] = useState(0);
   const [pendingTarget, setPendingTarget] = useState(null);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const sentinelRef = useRef(null);
+
+  useEffect(() => {
+    const updateVisibility = () => setShowBackToTop(window.scrollY > 350);
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    return () => window.removeEventListener("scroll", updateVisibility);
+  }, []);
 
   useEffect(() => {
     const sectionForHash = {
@@ -523,6 +531,18 @@ export default function Home() {
           />
         )}
       </main>
+      {showBackToTop && (
+        <button
+          className="back-to-top"
+          type="button"
+          aria-label="Voltar ao início da página"
+          onClick={() => window.scrollTo({ top: 0 })}
+        >
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+          </svg>
+        </button>
+      )}
       {visibleSections >= 5 && (
         <footer>
           <div className="container footer-inner">

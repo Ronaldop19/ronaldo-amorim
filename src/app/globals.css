@@ -25,7 +25,8 @@ a {
   color: inherit;
   text-decoration: none;
 }
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 3px solid #527f7b;
   outline-offset: 4px;
 }
@@ -526,6 +527,27 @@ footer {
 }
 .scroll-sentinel {
   height: 1px;
+}
+.back-to-top {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #d5e6de;
+  border-radius: 50%;
+  background: #f5f9f7;
+  color: #466f6b;
+  box-shadow: 0 4px 18px rgb(32 46 53 / 10%);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.back-to-top:hover {
+  background: #e5f0eb;
+  transform: translateY(-2px);
 }
 @media (max-width: 760px) {
   .container {
