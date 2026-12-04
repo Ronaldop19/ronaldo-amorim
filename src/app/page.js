@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import CasosDeAtuacao from "./casos-de-atuacao";
 
 const experiencias = [
   {
@@ -124,9 +125,10 @@ export default function Home() {
     const sectionForHash = {
       sobre: 1,
       experiencia: 2,
-      competencias: 3,
-      formacao: 4,
-      contato: 5,
+      casos: 3,
+      competencias: 4,
+      formacao: 5,
+      contato: 6,
     };
     const navigateToHash = (hash) => {
       const target = decodeURIComponent(hash.slice(1));
@@ -176,15 +178,15 @@ export default function Home() {
 
   useEffect(() => {
     const sentinel = sentinelRef.current;
-    if (!sentinel || visibleSections >= 5) return;
+    if (!sentinel || visibleSections >= 6) return;
     if (!("IntersectionObserver" in window)) {
-      setVisibleSections(5);
+      setVisibleSections(6);
       return;
     }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting)
-          setVisibleSections((current) => Math.min(current + 1, 5));
+          setVisibleSections((current) => Math.min(current + 1, 6));
       },
       { rootMargin: "0px 0px 120px 0px" },
     );
@@ -239,6 +241,7 @@ export default function Home() {
           <nav aria-label="Navegação principal">
             <a href="#sobre">Sobre</a>
             <a href="#experiencia">Experiência</a>
+            <a href="#casos">Casos</a>
             <a href="#competencias">Competências</a>
             <a href="#contato">Contato</a>
           </nav>
@@ -420,7 +423,8 @@ export default function Home() {
             </div>
           </section>
         )}
-        {visibleSections >= 3 && (
+        {visibleSections >= 3 && <CasosDeAtuacao />}
+        {visibleSections >= 4 && (
           <section
             className="section skills-section"
             id="competencias"
@@ -450,7 +454,7 @@ export default function Home() {
             </div>
           </section>
         )}
-        {visibleSections >= 4 && (
+        {visibleSections >= 5 && (
           <section
             className="section container education reveal"
             id="formacao"
@@ -480,7 +484,7 @@ export default function Home() {
             </div>
           </section>
         )}
-        {visibleSections >= 5 && (
+        {visibleSections >= 6 && (
           <section
             className="contact"
             id="contato"
@@ -523,7 +527,7 @@ export default function Home() {
             </div>
           </section>
         )}
-        {visibleSections < 5 && (
+        {visibleSections < 6 && (
           <div
             ref={sentinelRef}
             className="scroll-sentinel"
@@ -543,7 +547,7 @@ export default function Home() {
           </svg>
         </button>
       )}
-      {visibleSections >= 5 && (
+      {visibleSections >= 6 && (
         <footer>
           <div className="container footer-inner">
             <span>© Ronaldo Amorim</span>

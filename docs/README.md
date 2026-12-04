@@ -18,7 +18,7 @@ Os arquivos `referencias/curriculum_ronaldo_amorim.pdf` e `referencias/ronaldo_a
 
 ## Próxima evolução
 
-A proposta para apresentar casos de atuação está em [casos-de-atuacao.md](casos-de-atuacao.md). Ela aguarda um primeiro caso fornecido pelo autor antes de ser implementada.
+A estrutura dos casos de atuação está descrita em [casos-de-atuacao.md](casos-de-atuacao.md). O primeiro caso usa conteúdo editável em `src/app/casos.js`, com página individual estática. As pautas não publicadas ficam em [rascunhos-case-studies.md](rascunhos-case-studies.md).
 
 ## Desenvolvimento por agentes
 
