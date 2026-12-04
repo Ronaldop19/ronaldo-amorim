@@ -2,19 +2,23 @@
 
 ## Objetivo
 
-Criar um currículo e portfólio profissional de Ronaldo Amorim para a web, a partir dos dois PDFs presentes na raiz do repositório. O site deve apresentar a trajetória e os projetos de forma clara, acessível e adequada a recrutadores e outras pessoas interessadas no trabalho do autor.
+Criar um currículo e portfólio profissional de Ronaldo Amorim para a web, a partir dos materiais em `docs/referencias/`. O site deve apresentar a trajetória e os projetos de forma clara, acessível e adequada a recrutadores e outras pessoas interessadas no trabalho do autor.
 
 ## Direção técnica
 
 - Next.js com App Router e React, gerando arquivos estáticos com `output: 'export'`.
 - Sem backend, API ou banco de dados para o escopo atual. O Node.js é necessário para desenvolvimento e build, não para servir os arquivos gerados.
-- Código da aplicação em `src/`; arquivos públicos futuros em `public/`; documentação em `docs/`; saída do build em `out/`.
+- Código da aplicação em `src/`; arquivos públicos em `public/`; documentação e materiais de referência em `docs/`; saída do build em `out/`.
 - O conteúdo deve ser fácil de atualizar. Ao implementar o currículo, considere centralizar os dados em arquivos locais separados da apresentação.
 - Priorize HTML semântico, acessibilidade por teclado, responsividade, desempenho e metadados adequados.
 
 ## Fontes e conteúdo
 
-Os arquivos `curriculum_ronaldo_amorim.pdf` e `ronaldo_amorim.pdf` são fontes fornecidas pelo autor, em formatos distintos. Consulte ambos antes de escrever o conteúdo definitivo. Preserve a precisão dos fatos, não invente experiências, datas, resultados ou links e sinalize eventuais divergências para validação. Avalie com o autor quais dados pessoais devem ser publicados antes de expô-los no site ou disponibilizar PDFs para download.
+Os arquivos `referencias/curriculum_ronaldo_amorim.pdf` e `referencias/ronaldo_amorim.pdf` são fontes fornecidas pelo autor, em formatos distintos. A pasta também guarda a foto original e, quando disponível localmente, a exportação do LinkedIn, que está ignorada pelo Git. A imagem usada pelo site permanece em `public/ronaldo-amorim.jpg`. Preserve a precisão dos fatos, não invente experiências, datas, resultados ou links e sinalize eventuais divergências para validação. Avalie com o autor quais dados pessoais devem ser publicados antes de expô-los no site ou disponibilizar PDFs para download. Arquivos em `docs/` não são servidos pelo site, mas arquivos versionados podem ser lidos no repositório público.
+
+## Próxima evolução
+
+A proposta para apresentar casos de atuação está em [casos-de-atuacao.md](casos-de-atuacao.md). Ela aguarda um primeiro caso fornecido pelo autor antes de ser implementada.
 
 ## Desenvolvimento por agentes
 
