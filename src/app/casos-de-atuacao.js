@@ -1,6 +1,11 @@
+import { useState } from "react";
 import { casosPublicados } from "./casos";
 
 export default function CasosDeAtuacao() {
+  const [pagina, setPagina] = useState(0);
+  const tamanhoPagina = 3;
+  const paginas = Math.ceil(casosPublicados.length / tamanhoPagina);
+  const casosVisiveis = casosPublicados.slice(pagina * tamanhoPagina, (pagina + 1) * tamanhoPagina);
   return (
     <section
       className="section cases-section"
@@ -21,13 +26,13 @@ export default function CasosDeAtuacao() {
           </p>
         </div>
         <div className="cases-list">
-          {casosPublicados.map((caso) => (
+          {casosVisiveis.map((caso) => (
             <article className="case-card" key={caso.id}>
               <p className="case-label">{caso.categoria}</p>
               <h3>
                 <a
                   className="case-card-title"
-                  href={`/case-studies/${caso.id}/`}
+                  href={`/casos/${caso.id}/`}
                 >
                   {caso.titulo}
                 </a>
@@ -40,11 +45,12 @@ export default function CasosDeAtuacao() {
               </div>
               <div className="case-card-footer">
                 <span>{caso.tipo}</span>
-                <a href={`/case-studies/${caso.id}/`}>Explorar case</a>
+                <a href={`/casos/${caso.id}/`}>Explorar case</a>
               </div>
             </article>
           ))}
         </div>
+        {paginas > 1 && <nav className="cases-pagination" aria-label="Páginas dos casos"><button type="button" disabled={pagina === 0} onClick={() => setPagina(pagina - 1)}>Anterior</button><span aria-live="polite">Página {pagina + 1} de {paginas}</span><button type="button" disabled={pagina >= paginas - 1} onClick={() => setPagina(pagina + 1)}>Próxima</button></nav>}
       </div>
     </section>
   );

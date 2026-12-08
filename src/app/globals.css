@@ -621,7 +621,7 @@ footer {
 .case-breadcrumb { display: flex; flex-wrap: wrap; gap: 10px; color: #71847d; font-size: 0.8rem; margin-bottom: 70px; }
 .case-breadcrumb a:hover, .case-read-more:hover, .case-page-return:hover, .case-page-home:hover { text-decoration: underline; }
 .case-page-header { max-width: 800px; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
-.case-page-header h1 { font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.1; margin-bottom: 24px; }
+.case-page-header h1 { font-size: clamp(2.1rem, 4vw, 3.5rem); line-height: 1.14; margin-bottom: 24px; }
 .case-page-header > p:not(.eyebrow) { color: var(--muted); font-size: 1.12rem; max-width: 680px; }
 .case-page .case-content { border-top: 0; padding-top: 55px; }
 .case-page .case-flow li { background: #f5f9f7; }
@@ -660,6 +660,16 @@ footer {
 .article-code { border: 1px solid #dce9e2; border-radius: 6px; background: #f5f9f7; margin: 26px 0; }
 .article-code p { color: #617970; font-size: 0.8rem; margin: 0; padding: 12px 18px; border-bottom: 1px solid #dce9e2; }
 .article-code pre { overflow-x: auto; margin: 0; padding: 20px 18px; color: #304c46; font-size: 0.84rem; line-height: 1.7; }
+.draft-notice { margin-top: 25px; padding: 12px 16px; background: #eef5f1; border-left: 3px solid #a2c2b4; color: #466f6b; font-size: 0.9rem !important; }
+.study-alternatives { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px 0; }
+.study-alternatives > div { padding: 18px; background: #f5f9f7; border: 1px solid #dce9e2; border-radius: 5px; }
+.study-alternatives h3 { color: var(--ink); font-size: 1rem; margin-bottom: 8px; }
+.study-alternatives p { margin: 0; font-size: 0.9rem; }
+.cases-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 18px; }
+.case-card { width: 100%; margin-top: 28px; }
+.cases-pagination { display: flex; justify-content: center; gap: 18px; align-items: center; margin-top: 26px; font-size: .9rem; }
+.cases-pagination button { border: 1px solid #b8d0c5; border-radius: 4px; padding: 8px 14px; background: white; color: #466f6b; font: inherit; cursor: pointer; }
+.cases-pagination button:disabled { opacity: .5; cursor: default; }
 .back-to-top {
   position: fixed;
   right: max(24px, env(safe-area-inset-right));
@@ -760,6 +770,7 @@ footer {
   .article-toc { border: 1px solid #dce9e2; border-radius: 5px; padding: 16px 18px; }
   .article-section { margin-bottom: 52px; }
   .article-figure .case-flow { grid-template-columns: 1fr; }
+  .study-alternatives { grid-template-columns: 1fr; }
   .skills-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 0 24px;
